@@ -25,7 +25,7 @@ spec:
         effect: NoSchedule
       containers:
       - name: s139-app-svc
-        image: harbor.dxp/dxp/s139-app-svc:latest
+        image: harbor.harbor.svc.cluster.local/dxp/s139-app-svc:b235252
         imagePullPolicy: Always
         envFrom:
         # S105 -- token renomme (etait PLACEHOLDER_DB_SECRET, majuscules
@@ -39,6 +39,8 @@ spec:
         env:
         - name: ALLOWED_ORIGINS
           value: ""
+        - name: DXP_DEPENDENCIES
+          value: '[]'
         ports:
         - containerPort: 8000
         resources:
